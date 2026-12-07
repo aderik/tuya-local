@@ -1,0 +1,163 @@
+name: RGBCW ceiling light
+products:
+  - id: 0wafbgj0knrntpim
+    manufacturer: LSC Smart Connect
+    model: Skyscape Light
+entities:
+  - entity: light
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
+      - id: 21
+        type: string
+        name: color_mode
+        mapping:
+          - dps_val: white
+            value: color_temp
+            constraint: white_switch
+            conditions:
+              - dps_val: true
+                value: color_temp
+          - dps_val: colour
+            value: hs
+            constraint: color_switch
+            conditions:
+              - dps_val: true
+                value: hs
+              - dps_val: false
+                value: color_temp
+      - id: 22
+        name: brightness
+        type: integer
+        range:
+          min: 10
+          max: 1000
+      - id: 23
+        name: color_temp
+        type: integer
+        range:
+          min: 0
+          max: 1000
+        mapping:
+          - target_range:
+              min: 2700
+              max: 6500
+      - id: 24
+        name: rgbhsv
+        type: hex
+        format:
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+          - name: v
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+      - id: 54
+        type: boolean
+        name: color_switch
+      - id: 63
+        type: boolean
+        name: white_switch
+      - id: 64
+        type: string
+        name: effect
+        optional: true
+        mapping:
+          - dps_val: "AAE="
+            value: Sunrise
+            constraint: color_mode
+            conditions:
+              - dps_val: sky
+                value: Sunrise
+              - dps_val: [white, colour]
+                invalid: true
+          - dps_val: "AAM="
+            value: Cloudy blue sky
+            constraint: color_mode
+            conditions:
+              - dps_val: sky
+                value: Cloudy blue sky
+              - dps_val: [white, colour]
+                invalid: true
+          - dps_val: "AAQ="
+            value: Sunset
+            constraint: color_mode
+            conditions:
+              - dps_val: sky
+                value: Sunset
+              - dps_val: [white, colour]
+                invalid: true
+          - dps_val: "AAU="
+            value: Afterglow
+            constraint: color_mode
+            conditions:
+              - dps_val: sky
+                value: Afterglow
+              - dps_val: [white, colour]
+                invalid: true
+          - dps_val: "ABE="
+            value: Dazzling
+            constraint: color_mode
+            conditions:
+              - dps_val: sky
+                value: Dazzling
+              - dps_val: [white, colour]
+                invalid: true
+          - dps_val: "ABI="
+            value: Jump
+            constraint: color_mode
+            conditions:
+              - dps_val: sky
+                value: Jump
+              - dps_val: [white, colour]
+                invalid: true
+          - dps_val: "ABQ="
+            value: Step change
+            constraint: color_mode
+            conditions:
+              - dps_val: sky
+                value: Step change
+              - dps_val: [white, colour]
+                invalid: true
+          - dps_val: "ABU="
+            value: Breathing
+            constraint: color_mode
+            conditions:
+              - dps_val: sky
+                value: Breathing
+              - dps_val: [white, colour]
+                invalid: true
+
+  - entity: select
+    translation_key: initial_state
+    category: config
+    dps:
+      - id: 34
+        type: boolean
+        name: option
+        mapping:
+          - dps_val: true
+            value: "off"
+          - dps_val: false
+            value: "on"
+
+  - entity: time
+    translation_key: timer
+    category: config
+    dps:
+      - id: 26
+        name: second
+        type: integer
+        range:
+          min: 0
+          max: 86400
